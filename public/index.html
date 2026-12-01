@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap360 | Kütüphane Yönetim Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+
+        <div class="login-logo">📚</div>
+
+        <h1>Kitap360</h1>
+
+        <p class="login-subtitle">
+            Kütüphane Kitap Takip Sistemi
+        </p>
+
+        <h2>Giriş Yap</h2>
+
+        <form id="loginForm">
+
+            <label>Kullanıcı Adı</label>
+
+            <input
+                type="text"
+                id="loginUsername"
+                placeholder="Kullanıcı adınızı giriniz"
+                autocomplete="username"
+                required
+            >
+
+            <label>Şifre</label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Şifrenizi giriniz"
+                autocomplete="current-password"
+                required
+            >
+
+            <p id="loginError" class="login-error"></p>
+
+            <button type="submit" class="login-button">
+                Giriş Yap
+            </button>
+
+        </form>
+
+        <p class="login-footer">
+            Kitap360 © 2026
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="account-panel">
+
+    <div class="account-avatar">👤</div>
+
+    <h4 id="accountName">Kullanıcı</h4>
+
+    <span id="accountRole" class="role-badge">
+        Kullanıcı
+    </span>
+
+    <button
+        class="logout-button"
+        onclick="logout()"
+    >
+        Çıkış Yap
+    </button>
+
+</div>
+
+    <aside class="sidebar">
+        <div class="logo">📚 Kitap360</div>
+        <p class="subtitle">Kütüphane Yönetim Sistemi</p>
+
+        <nav>
+            <button onclick="showDashboard()">🏠 Ana Sayfa</button>
+            <button onclick="showBooks()">📚 Tüm Kitaplar</button>
+            <button onclick="showAddBook()">➕ Kitap Ekle</button>
+            <button onclick="showLoans()">📖 Ödünç Kitaplar</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            Kitap360 © 2026
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- 1. Ana Sayfa -->
+        <section id="dashboard" class="screen">
+            <h1>Kütüphane Paneli</h1>
+            <p>Kitap360 yönetim sistemine hoş geldiniz.</p>
+
+            <div class="stats">
+                <div class="stat-card blue">
+                    <h3>Toplam Kitap</h3>
+                    <span id="totalBooks">0</span>
+                </div>
+
+                <div class="stat-card green">
+                    <h3>Mevcut Kitap</h3>
+                    <span id="availableBooks">0</span>
+                </div>
+
+                <div class="stat-card orange">
+                    <h3>Ödünç Verilen</h3>
+                    <span id="borrowedBooks">0</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Kütüphanedeki Kitaplar</h2>
+                <div id="recentBooks"></div>
+            </div>
+        </section>
+
+        <!-- 2. Kitap Listeleme -->
+        <section id="books" class="screen hidden">
+            <h1>Tüm Kitaplar</h1>
+            <p>Kütüphanedeki kitapları inceleyin.</p>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Kitap veya yazar ara..."
+                oninput="filterBooks()"
+            >
+
+            <div id="bookList" class="book-grid"></div>
+        </section>
+
+        <!-- 3. Kitap Detayı -->
+        <section id="detail" class="screen hidden">
+            <h1>Kitap Detayı</h1>
+            <div id="bookDetail" class="panel"></div>
+        </section>
+
+        <!-- 4. Kitap Ekleme -->
+        <section id="add" class="screen hidden">
+            <h1>Yeni Kitap Ekle</h1>
+
+            <form id="addForm" class="panel">
+                <label>Kitap Adı</label>
+                <input name="title" required>
+
+                <label>Yazar</label>
+                <input name="author" required>
+
+                <label>Kategori</label>
+                <input name="category" required>
+
+                <label>Yayın Yılı</label>
+                <input name="year" type="number" min="1" required>
+
+                <label>Sayfa Sayısı</label>
+                <input name="pages" type="number" min="1" required>
+
+                <label>Açıklama</label>
+                <textarea name="description" required></textarea>
+
+                <button type="submit" class="primary">
+                    Kitabı Kaydet
+                </button>
+            </form>
+        </section>
+
+        <!-- 5. Kitap Düzenleme -->
+        <section id="edit" class="screen hidden">
+            <h1>Kitap Düzenle</h1>
+
+            <form id="editForm" class="panel">
+                <input type="hidden" name="id">
+
+                <label>Kitap Adı</label>
+                <input name="title" required>
+
+                <label>Yazar</label>
+                <input name="author" required>
+
+                <label>Kategori</label>
+                <input name="category" required>
+
+                <label>Yayın Yılı</label>
+                <input name="year" type="number" min="1" required>
+
+                <label>Sayfa Sayısı</label>
+                <input name="pages" type="number" min="1" required>
+
+                <label>Açıklama</label>
+                <textarea name="description" required></textarea>
+
+                <button type="submit" class="primary">
+                    Değişiklikleri Kaydet
+                </button>
+            </form>
+        </section>
+
+        <!-- 6. Ödünç Kitaplar -->
+        <section id="loans" class="screen hidden">
+            
+<h1 id="loansTitle">Ödünç Kitaplar</h1>
+
+<p id="loansSubtitle">
+    Ödünç alınan kitapları takip edin.
+</p>
+
+<div id="loanList" class="book-grid"></div>
+
+<div class="history-section">
+
+    <h2>Ödünç İşlem Geçmişi</h2>
+
+    <p>Tamamlanan ve devam eden ödünç işlemleri.</p>
+
+    <div id="loanHistory"></div>
+
+</div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
