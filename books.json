@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Kürk Mantolu Madonna",
+    "author": "Sabahattin Ali",
+    "category": "Roman",
+    "year": 1943,
+    "pages": 160,
+    "status": "available",
+    "description": "Raif Efendi'nin hayatını ve aşk hikayesini anlatan bir roman."
+  },
+  {
+    "id": 2,
+    "title": "Suç ve Ceza",
+    "author": "Fyodor Dostoyevski",
+    "category": "Roman",
+    "year": 1866,
+    "pages": 672,
+    "status": "available",
+    "description": "Suç, vicdan ve adalet kavramlarını ele alan klasik bir eser."
+  },
+  {
+    "id": 3,
+    "title": "Küçük Prens",
+    "author": "Antoine de Saint-Exupéry",
+    "category": "Hikaye",
+    "year": 1943,
+    "pages": 96,
+    "status": "available",
+    "description": "Sevgi, dostluk ve hayatın anlamı üzerine bir hikaye."
+  },
+  {
+    "id": 4,
+    "title": "1984",
+    "author": "George Orwell",
+    "category": "Distopya",
+    "year": 1949,
+    "pages": 352,
+    "status": "available",
+    "description": "Baskıcı bir yönetim altında yaşayan insanların hikayesi."
+  },
+  {
+    "id": 5,
+    "title": "Hayvan Çiftliği",
+    "author": "George Orwell",
+    "category": "Hiciv",
+    "year": 1945,
+    "pages": 152,
+    "status": "available",
+    "description": "Hayvanlar üzerinden toplumsal ve siyasi düzeni eleştiren bir eser."
+  },
+  {
+    "id": 1796126690854,
+    "title": "Nutuk",
+    "author": "Mustafa Kemal Atatürk",
+    "category": "Tarih",
+    "year": 1927,
+    "pages": 640,
+    "status": "available",
+    "description": "Mustafa Kemal Atatürk'ün 1919-1927 yılları arasındaki Millî Mücadele sürecini, Türkiye Cumhuriyeti'nin kuruluşunu ve gerçekleştirilen inkılapları anlattığı tarihî eserdir."
+  },
+  {
+    "id": 1796128599725,
+    "title": "Saatleri Ayarlama Enstitüsü",
+    "author": "Ahmet Hamdi Tanpınar",
+    "category": "Roman",
+    "year": 1961,
+    "pages": 382,
+    "status": "available",
+    "description": "Türk toplumunun modernleşme sürecini, geleneksel ve modern yaşam arasındaki çatışmaları Hayri İrdal'ın hayatı üzerinden mizahi ve eleştirel bir dille anlatan romandır."
+  }
+]
